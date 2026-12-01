@@ -1,4 +1,7 @@
 /**
+ * Represents a mission or quest in the game.
+ *
+ * Student Notes:
  * - Stores the mission title, completion status, and XP reward.
  * - Uses private instance variables to demonstrate encapsulation.
  * - Uses a constructor to initialize mission attributes.

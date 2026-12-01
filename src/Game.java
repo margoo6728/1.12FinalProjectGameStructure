@@ -238,7 +238,7 @@ public class Game {
     	
     	System.out.println("Mission Completed: " + mission.isCompleted());
     	System.out.println("XP Earned: " + mission.getExperienceReward());
-    	System.out.println("Total Experience Points " + player.getExperiencePoints());
+    	System.out.println("Total Experience Points: " + player.getExperiencePoints());
     	System.out.println("Missions Completed: " + player.getMissionsCompleted());
     	System.out.println("Current Level: " + player.getLevel());
     }
@@ -304,7 +304,7 @@ public class Game {
     		return;
     	}
     	
-    	Utils.printHeader("ADD  CHARACTER");
+    	Utils.printHeader("ADD CHARACTER");
     	
     	System.out.println("1. Warrior");
     	System.out.println("2. Hacker");
