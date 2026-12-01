@@ -167,6 +167,8 @@ public class Game {
         Utils.printHeader("PLAYER INFO");
         System.out.println("Name: " + player.getName());
         System.out.println("Level: " + player.getLevel());
+        System.out.println("Missions Completed: " + player.getMissionsCompleted());
+        System.out.println("Experience Points: " + player.getExperiencePoints());
         System.out.println("Theme: " + (player.getGameMode() == null
                 ? "Not selected"
                 : player.getGameMode().getDisplayName()));
