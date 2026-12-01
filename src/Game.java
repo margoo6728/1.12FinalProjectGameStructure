@@ -14,6 +14,11 @@
  * - This class will continue to expand throughout the project.
  * - Creates and manages theme-specific Mission objects.
  * - Stores mission completion status and experience rewards through individual Mission objects.
+ * - Uses conditional statements to validate player and theme selections.
+ * - Uses a switch statement to select theme-specific missions.
+ * - Prevents duplicate mission completion and XP rewards.
+ * - Updates player experience points, level, and mission progress.
+ * - Displays mission results and updated player statistics.
  */
 
 import java.util.Scanner;
@@ -65,7 +70,7 @@ public class Game {
                     viewPlayer();
                     break;
                 case 4:
-                    runPlaceholderAction();
+                    startMission();
                     break;
                 case 5:
                 	addInventoryItem();
@@ -103,7 +108,7 @@ public class Game {
         System.out.println("1. Create Player");
         System.out.println("2. Choose Game Theme");
         System.out.println("3. View Player");
-        System.out.println("4. Start Placeholder Action");
+        System.out.println("4. Start Mission");
         System.out.println("5. Add Inventory Item");
         System.out.println("6. View Inventory");
         System.out.println("7. Add Character");
@@ -184,17 +189,60 @@ public class Game {
     }
 
     /**
-     * Placeholder method students can replace with real features later.
+     * Create a Method to Start and Complete Missions
      */
-    private void runPlaceholderAction() {
-        if (player == null) {
-            System.out.println("Create a player first.");
-            return;
-        }
-
-        System.out.println(player.getName() + " is getting ready for future missions...");
-        System.out.println("Stay tuned! New adventures coming soon.");
+    private void startMission() {
+    	if (player == null) {
+    		System.out.println("Create a player first.");
+    		return;
+    	}
+    	
+    	if (player.getGameMode() == null) {
+    		System.out.println("Choose a game theme first.");
+    		return;
+    	}
+    	
+    	Mission mission;
+    	
+    	switch (player.getGameMode()) {
+    		
+    	case FANTASY_DUNGEON:
+    		mission = fantasyMission;
+    		break;
+    	case CYBER_HACKER:
+    		mission = cyberMission;
+    		break;
+    	case SPACE_EXPLORER:
+    		mission = spaceMission;
+    		break;
+    	default:
+    		System.out.println("Invalid game theme.");
+    		return;
+    	}
+    	
+    	if (mission.isCompleted()) {
+    		System.out.println("You already completed this mission.");
+    		return;
+    	}
+    	
+    	Utils.printHeader("START MISSION");
+    	
+    	System.out.println("Mission: " + mission.getTitle());
+    	System.out.println(player.getName() + " has successfully completed the mission!");
+    	
+    	mission.completeMission();
+    	player.incrementMissionsCompleted();
+    	player.addExperiencePoints(mission.getExperienceReward());
+    	
+    	Utils.printHeader("MISSION RESULTS");
+    	
+    	System.out.println("Mission Completed: " + mission.isCompleted());
+    	System.out.println("XP Earned: " + mission.getExperienceReward());
+    	System.out.println("Total Experience Points " + player.getExperiencePoints());
+    	System.out.println("Missions Completed: " + player.getMissionsCompleted());
+    	System.out.println("Current Level: " + player.getLevel());
     }
+  
 
     /**
      * Ends the game loop.
