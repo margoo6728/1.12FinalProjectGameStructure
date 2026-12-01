@@ -12,6 +12,8 @@
  * - Demonstrates polymorphism by executing overridden performAction() methods.
  * - Uses separate methods to organize game functionality.
  * - This class will continue to expand throughout the project.
+ * - Creates and manages theme-specific Mission objects.
+ * - Stores mission completion status and experience rewards through individual Mission objects.
  */
 
 import java.util.Scanner;
@@ -24,6 +26,9 @@ public class Game {
     private boolean running;
     private ArrayList<Item> inventory;
     private ArrayList<Character> party;
+    private Mission fantasyMission;
+    private Mission cyberMission;
+    private Mission spaceMission;
     
     /**
      * Constructs the game and prepares required resources.
@@ -33,6 +38,10 @@ public class Game {
         running = true;
         inventory = new ArrayList<>();
         party = new ArrayList<>();
+        
+        fantasyMission = new Mission("Slay the ferocious dragon", 50);
+        cyberMission = new Mission("Trace the phantom hacker", 50);
+        spaceMission = new Mission("Explore the abandoned space station", 50);
     }
 
     /**
