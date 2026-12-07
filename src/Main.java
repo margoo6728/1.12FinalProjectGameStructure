@@ -2,10 +2,11 @@
  * Epic Java Final Project Starter
  *
  * Student Notes:
- * - This is the entry point of the program.
- * - Do not remove the main method.
- * - Your program should always start here.
+ * - Serves as the entry point of the program.
+ * - Creates an instance of the Game class.
+ * - Calls start() to launch the application.
  */
+
 public class Main {
 
     public static void main(String[] args) {
