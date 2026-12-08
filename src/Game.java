@@ -20,6 +20,10 @@
  * - Displays mission results and updated player statistics.
  * - Validates user input and prevents invalid menu selections.
  * - Uses reusable utility methods to maintain consistent output.
+ * - Prevents users from assigning negative character power.
+ * - Displays the remaining XP needed to reach the next level.
+ * - Uses conditional statements to recognize player level progression.
+ * - Displays congratulatory messages upon reaching game milestones.
  */
 
 import java.util.Scanner;
@@ -184,6 +188,7 @@ public class Game {
 		System.out.println("Level: " + player.getLevel());
 		System.out.println("Missions Completed: " + player.getMissionsCompleted());
 		System.out.println("Experience Points: " + player.getExperiencePoints());
+		System.out.println("XP Needed for Next Level: " + player.getRemainingXP());
 		System.out.println(
 				"Theme: " + (player.getGameMode() == null ? "Not selected" : player.getGameMode().getDisplayName()));
 	}
@@ -230,6 +235,9 @@ public class Game {
 		System.out.println("Mission: " + mission.getTitle());
 		System.out.println(player.getName() + " has successfully completed the mission!");
 
+		// Store the player's level before awarding
+		int previousLevel = player.getLevel();
+		
 		mission.completeMission();
 		player.incrementMissionsCompleted();
 		player.addExperiencePoints(mission.getExperienceReward());
@@ -241,8 +249,24 @@ public class Game {
 		System.out.println("Total Experience Points: " + player.getExperiencePoints());
 		System.out.println("Missions Completed: " + player.getMissionsCompleted());
 		System.out.println("Current Level: " + player.getLevel());
+		System.out.println("XP Needed for Next Level: " + player.getRemainingXP());
+	
+		// Notify the player when they advance to a new level
+		if (player.getLevel() > previousLevel) {
+			System.out.println();
+			System.out.println("Congratulations, " + player.getName()
+					+ "! You have advanced to Level " + player.getLevel() + "!");
+		}
+		
+		// Congratulate the player for completing all missions
+		if (player.getMissionsCompleted() == 3) {
+			System.out.println();
+			System.out.println("Congratulations, " + player.getName()
+					+ "! You have successfully completed all three missions!");
+			System.out.println("Impressive! You have conquered every realm!");
+		}
 	}
-
+	
 	/**
 	 * Ends the game loop.
 	 */
@@ -325,6 +349,12 @@ public class Game {
 			character = new Explorer(name, power);
 			break;
 		default:
+			return;
+		}
+		
+		// Prevent negative character power
+		if (power < 0) {
+			System.out.println("Character power cannot be negative.");
 			return;
 		}
 

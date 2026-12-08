@@ -8,6 +8,7 @@
  * - Provides the performAction() method for subclasses to override. 
  * - Allows different character types to be referenced as Character. 
  * - Supports inheritance, encapsulation, and polymorphism.
+ * - Automatically identifies and displays each character's subclass type.
  */
 
 public class Character {
@@ -37,7 +38,9 @@ public class Character {
 	}
 
 	public String getSummary() {
-		return "Character: " + name + " | Power: " + power;
+		return "Character: " + name 
+				+ " | Type: " + getClass().getSimpleName()
+				+ " | Power: " + power;
 	}
 
 	// Create a Method for Character's Actions

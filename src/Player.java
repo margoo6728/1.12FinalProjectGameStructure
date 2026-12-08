@@ -9,6 +9,7 @@
  * - Tracks experience points and completed missions. 
  * - Uses conditional logic to prevent invalid XP values. 
  * - Automatically updates the player's level based on earned XP.
+ * - Calculates the remaining XP needed to advance to the next level.
  */
 
 public class Player {
@@ -50,6 +51,10 @@ public class Player {
 
 	public int getExperiencePoints() {
 		return experiencePoints;
+	}
+	// Calculate the remaining XP needed to reach the next level
+	public int getRemainingXP() {
+		return (level * 100) - experiencePoints;
 	}
 
 	public void setName(String name) {
