@@ -235,7 +235,7 @@ public class Game {
 		System.out.println("Mission: " + mission.getTitle());
 		System.out.println(player.getName() + " has successfully completed the mission!");
 
-		// Store the player's level before awarding
+		// Store the player's level before awarding XP
 		int previousLevel = player.getLevel();
 		
 		mission.completeMission();
@@ -335,6 +335,12 @@ public class Game {
 
 		String name = Utils.readNonEmptyString(input, "Enter character name: ");
 		int power = Utils.readInt(input, "Enter character power: ");
+		
+		// Prevent negative character power
+				if (power < 0) {
+					System.out.println("Character power cannot be negative.");
+					return;
+				}
 
 		Character character;
 
@@ -349,12 +355,6 @@ public class Game {
 			character = new Explorer(name, power);
 			break;
 		default:
-			return;
-		}
-		
-		// Prevent negative character power
-		if (power < 0) {
-			System.out.println("Character power cannot be negative.");
 			return;
 		}
 
