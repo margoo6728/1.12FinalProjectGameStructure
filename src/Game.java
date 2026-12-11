@@ -229,6 +229,10 @@ public class Game {
 			System.out.println("You already completed this mission.");
 			return;
 		}
+		
+		mission.completeMission();
+		player.incrementMissionsCompleted();
+		player.addExperiencePoints(mission.getExperienceReward());
 
 		Utils.printHeader("START MISSION");
 
